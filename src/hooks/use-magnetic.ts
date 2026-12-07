@@ -5,6 +5,7 @@ export function useMagnetic<T extends HTMLElement>(strength: number = 0.3) {
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<T>) => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const el = elementRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
