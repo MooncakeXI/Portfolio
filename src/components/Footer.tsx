@@ -8,14 +8,15 @@ export function Footer() {
         <div className="flex items-center gap-5">
           {personalInfo.socialLinks.map((link) => {
             const IconComponent = socialIconMap[link.platform];
+            const isMailto = link.href.startsWith("mailto:");
             return (
               <a
                 key={link.label}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isMailto ? undefined : "_blank"}
+                rel={isMailto ? undefined : "noopener noreferrer"}
                 aria-label={link.label}
-                className="-m-3.5 rounded-full p-3.5 text-muted-foreground transition-all duration-300 hover:text-primary hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="-m-3.5 rounded-full p-3.5 text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <IconComponent className="h-4 w-4" />
               </a>
@@ -23,7 +24,7 @@ export function Footer() {
           })}
         </div>
         <p className="font-mono text-xs text-muted-foreground">
-          Designed & Built by {personalInfo.name}
+          Designed &amp; Built by {personalInfo.name}
         </p>
       </div>
     </footer>

@@ -1,14 +1,12 @@
-import condoMlPipelineImg from "@/assets/condo-ml-pipeline.webp";
-import smartFarmIotImg from "@/assets/smart-farm-iot.webp";
-
 export interface SocialLink {
   label: string;
   href: string;
   platform: "github" | "linkedin" | "email";
 }
 
-export interface Skill {
-  name: string;
+export interface SkillGroup {
+  category: string;
+  items: string[];
 }
 
 export interface EducationItem {
@@ -29,11 +27,14 @@ export interface ExperienceItem {
 
 export interface ProjectItem {
   title: string;
+  category?: string;
   description: string;
+  highlights?: string[];
   tech: string[];
   github?: string;
   live?: string;
-  image: string;
+  image?: string;
+  statusNote?: string;
 }
 
 export interface CertificateItem {
@@ -43,18 +44,51 @@ export interface CertificateItem {
   description?: string;
 }
 
+export interface AboutHighlight {
+  label: string;
+  value: string;
+  detail: string;
+}
+
 export const personalInfo = {
   name: "Suvijak Phuphakdeepan",
   logoText: "<dev />",
   title: "Software Engineer",
-  roles: ["software engineer.", "full-stack developer.", "problem solver.", "DevOps enthusiast."],
-  bioShort:
-    "Proactive Computer Engineering student with hands-on experience in full-stack web development and a strong interest in AI-powered systems.",
-  aboutParagraphs: [
-    "Hello! I'm Suvijak, a Computer Engineering and Digital Technology student at Chulalongkorn University. I have a strong problem-solving mindset and a passion for learning modern technologies, cloud platforms, and AI integrations to deliver impactful software solutions.",
-    "Recently, I worked as a Software Engineer at PorTCAS where I built document-processing pipelines using the Gemini API. Prior to that, I interned at Index Living Mall developing full-stack web applications for large-scale clearance events.",
+  roles: [
+    "software engineer.",
+    "full-stack developer.",
+    "AI & data builder.",
+    "backend engineer.",
   ],
-  email: "6733280721@student.chula.ac.th",
+  bioShort:
+    "Computer Engineering (CEDT) student at Chulalongkorn University building production web apps, data pipelines, and practical LLM integrations — previously interning at PorTCAS and Index Living Mall.",
+  aboutLead:
+    "I'm Suvijak, a Computer Engineering and Digital Technology (CEDT) student at Chulalongkorn University building full-stack web applications, data pipelines, and practical AI integrations.",
+  aboutParagraphs: [
+    "During my internship at PorTCAS, I built Gemini-powered document processing pipelines for 30-page academic files alongside a token-based credit system. Earlier at Index Living Mall, I developed mobile-first web apps and tuned raw SQL hot paths for clearance events serving 60,000–100,000 shoppers.",
+    "I enjoy working across the stack — from database schemas and resilient backend APIs to responsive, detail-oriented interfaces — turning messy real-world requirements into software people can rely on.",
+  ],
+  aboutHighlights: [
+    {
+      label: "Education",
+      value: "Chulalongkorn",
+      detail: "B.Eng. CEDT · GPAX 3.41",
+    },
+    {
+      label: "Internships",
+      value: "2 SWE Roles",
+      detail: "PorTCAS & Index Living Mall",
+    },
+    {
+      label: "Core Focus",
+      value: "Full-Stack & AI",
+      detail: "Web · Data · LLM Pipelines",
+    },
+  ] as AboutHighlight[],
+  // Place your Resume PDF at public/resume.pdf (or update this path)
+  resumeUrl: "/resume.pdf",
+  // Tip: consider replacing with a personal firstname.lastname@gmail.com address for long-term job applications
+  email: "suvijak237@gmail.com",
   socialLinks: [
     {
       label: "GitHub",
@@ -68,51 +102,59 @@ export const personalInfo = {
     },
     {
       label: "Email",
-      href: "mailto:6733280721@student.chula.ac.th",
+      href: "mailto:suvijak237@gmail.com",
       platform: "email",
     },
   ] as SocialLink[],
 };
 
-export const skills: Skill[] = [
-  { name: "Python" },
-  { name: "TypeScript" },
-  { name: "JavaScript" },
-  { name: "React" },
-  { name: "Node.js" },
-  { name: "Express.js" },
-  { name: "REST API Design" },
-  { name: "SQL" },
-  { name: "PostgreSQL" },
-  { name: "MongoDB" },
-  { name: "Machine Learning" },
-  { name: "Firebase" },
-  { name: "Docker" },
-  { name: "Postman" },
-  { name: "Git" },
+export const skillGroups: SkillGroup[] = [
+  {
+    category: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "SQL"],
+  },
+  {
+    category: "Web & Backend",
+    items: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "REST API Design",
+      "Prisma",
+    ],
+  },
+  {
+    category: "Data, AI & Infra",
+    items: [
+      "PostgreSQL",
+      "MongoDB",
+      "Firebase",
+      "Gemini API",
+      "Apache Airflow",
+      "scikit-learn",
+      "Docker",
+      "Git",
+    ],
+  },
 ];
 
 export const education: EducationItem[] = [
   {
     school: "Chulalongkorn University",
     degree: "Bachelor of Engineering",
-    major: "Computer Engineering and Digital Technology",
+    major: "Computer Engineering and Digital Technology (CEDT)",
     period: "Aug 2024 - Present",
-    details: "GPAX: 3.41",
+    details:
+      "GPAX: 3.41 · Coursework & project focus in Full-Stack Software Engineering, Data Pipelines, and Applied AI.",
   },
   {
     school: "Suratpittaya School",
     degree: "High School Diploma",
-    major: "Science Mathematics Technology and Environment (SMTE)",
+    major: "Science, Mathematics, Technology and Environment (SMTE)",
     period: "2021 - 2023",
     details: "GPAX: 3.70",
-  },
-  {
-    school: "Suratpittaya School",
-    degree: "Junior High School Diploma",
-    major: "Enriched Science and Technology (EST)",
-    period: "2018 - 2020",
-    details: "GPAX: 3.47",
   },
 ];
 
@@ -157,68 +199,79 @@ export const experiences: ExperienceItem[] = [
 
 export const featuredProjects: ProjectItem[] = [
   {
-    title: "End-to-End ML Pipeline: AI-Powered Condo Happiness Scoring",
+    title: "ThaiAir",
+    category: "Full-Stack & ML Forecasting",
     description:
-      "Developed an Airflow pipeline processing 180,000+ urban complaint records and 2,000+ condo listings to train an ML model generating location-based happiness scores. Built interactive dashboards visualizing prices, risks, and happiness metrics across all 50 Bangkok districts.",
-    tech: ["Python", "Airflow", "Machine Learning", "Data Visualization"],
-    github: "https://github.com/ApiwitJoey/DSDE_SING_WATER_2025",
-    live: "",
-    image: condoMlPipelineImg,
+      "Built a Bangkok PM2.5 monitoring platform combining live OpenAQ station readings with scikit-learn 3-hour step forecasts out to 24 hours ahead. Engineered an automatic cached-snapshot fallback so the map stays usable when upstream air-quality APIs go down.",
+    highlights: [
+      "Live OpenAQ ingestion + 24h ML forecast horizon",
+      "Graceful snapshot fallback during upstream outages",
+    ],
+    tech: ["Next.js", "FastAPI", "scikit-learn", "OpenAQ"],
+    github: "https://github.com/MooncakeXI/thaiair",
+    live: "https://thaiair-web.vercel.app",
+    image: "/images/projects/thaiair.webp",
   },
   {
-    title: "Software Design & IoT: Smart Farming System for Urban Residents",
+    title: "School Bag Planner",
+    category: "Role-Based Full-Stack PWA",
     description:
-      "Architected the embedded hardware system and built real-time pipelines streaming data from 6 sensor nodes every 5 seconds into Firebase, with automated LINE alerts. Led cross-functional integration connecting hardware seamlessly with the web app.",
-    tech: [
-      "IoT / Embedded Systems",
-      "Firebase",
-      "Real-time Data",
-      "System Integration",
+      "Developed a multi-role Progressive Web App helping Thai students pack daily school bags from class timetables, verify QR-tagged items, and earn completion rewards while giving parents and teachers real-time progress visibility.",
+    highlights: [
+      "Multi-role access for students, parents, and teachers",
+      "Timetable-driven packing flow with QR item verification",
     ],
-    live: "",
-    image: smartFarmIotImg,
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Auth.js"],
+    github: "https://github.com/MooncakeXI/School-Bag-Planner",
+    live: "https://school-bag-planner.vercel.app",
+    image: "/images/projects/school-bag-planner.webp",
+  },
+];
+
+export const otherProjects: ProjectItem[] = [
+  {
+    title: "End-to-End ML Pipeline: Condo Happiness Scoring",
+    description:
+      "Built an Apache Airflow data and ML pipeline processing 180,000+ urban complaint records and 2,000+ condo listings to compute district-level livability scores, paired with interactive price, risk, and happiness visualizations across all 50 Bangkok districts.",
+    tech: ["Python", "Apache Airflow", "Machine Learning", "Data Visualization"],
+    github: "https://github.com/ApiwitJoey/DSDE_SING_WATER_2025",
+    image: "/images/projects/condo-ml-pipeline.webp",
+  },
+  {
+    title: "Smart Farming IoT System for Urban Residents",
+    description:
+      "Architected embedded sensor nodes and real-time telemetry pipelines streaming environmental readings from 6 nodes every 5 seconds into Firebase, with automated LINE threshold alerts and remote irrigation control on a web dashboard.",
+    tech: [
+      "IoT / Embedded",
+      "Firebase",
+      "Real-time Telemetry",
+      "LINE Messaging API",
+    ],
+    statusNote: "Embedded + Cloud Capstone",
+    image: "/images/projects/smart-farm-iot.webp",
   },
 ];
 
 export const certificates: CertificateItem[] = [
   {
-    title: "NAT Olympic Applied Math Camp 2023 – Candidate Selection",
-    issuer: "Office of National Academic Test Program (NAT)",
-    period: "Oct 2023",
+    title: "POSN Computer Olympiad Camp 2 (สอวน.)",
+    issuer: "Walailak University POSN Center",
+    period: "2022 & 2023",
     description:
-      "Selected as a candidate representative through the qualifying exam for the Applied Mathematics track.",
-  },
-  {
-    title: "สอวน. Computer Camp 2, Academic Year 2021",
-    issuer: "Walailak University – POSN Computer Olympiad Center",
-    period: "Apr 2022",
-    description: "Completed Computer Olympiad training camp 2.",
-  },
-  {
-    title: "สอวน. Computer Camp 2, Academic Year 2022",
-    issuer: "Walailak University – POSN Computer Olympiad Center",
-    period: "Apr 2023",
-    description: "Completed Computer Olympiad training camp 2.",
-  },
-  {
-    title: "SMTE Open House 2023 – 2nd Runner-up (Gold)",
-    issuer: "SMTE School Network, hosted at Satree Phuket School",
-    period: "Aug 2023",
-    description:
-      "2nd runner-up, poster project presentation, Computer category, at the 13th SMTE innovation fair.",
-  },
-  {
-    title: "SMTE Open House 2023 – 1st Runner-up (Silver)",
-    issuer: "SMTE School Network, hosted at Satree Phuket School",
-    period: "Aug 2023",
-    description:
-      "1st runner-up, Computer Genius quiz competition, at the 13th SMTE innovation fair.",
+      "Selected two consecutive years for Regional Computer Olympiad Training Camp 2, focusing on competitive algorithms and data structures.",
   },
   {
     title: "MakeX Robotics Competition – 2nd Runner-up",
-    issuer:
-      "MakeX Challenge, Asian Intercontinental Tournament (Energy Innovator)",
+    issuer: "MakeX Asian Intercontinental Tournament",
     period: "Jul 2023",
-    description: "2nd runner-up with Team Hoperation, competing for Thailand.",
+    description:
+      "Won 2nd runner-up representing Thailand with Team Hoperation in the Energy Innovator robotics engineering track.",
+  },
+  {
+    title: "NAT Olympic Applied Math Camp – Candidate",
+    issuer: "Office of National Academic Test Program",
+    period: "Oct 2023",
+    description:
+      "Qualified as a regional candidate in Applied Mathematics; also earned Gold & Silver awards in the Computer category at the 13th SMTE Innovation Fair.",
   },
 ];

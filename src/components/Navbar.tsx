@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef } from "react";
-import { Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
-  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -53,13 +53,13 @@ export function Navbar() {
           }
         });
       },
-      { threshold: 0.3, rootMargin: "-80px 0px -40% 0px" },
+      { threshold: 0.15, rootMargin: "-72px 0px -45% 0px" },
     );
 
     const sections = document.querySelectorAll("section[id]");
     sections.forEach((s) => observer.observe(s));
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
@@ -90,7 +90,7 @@ export function Navbar() {
                 href={link.href}
                 className={`relative px-4 py-2 text-sm transition-colors duration-300 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   activeSection === link.href
-                    ? "text-primary bg-primary/8"
+                    ? "text-primary bg-primary/[0.08]"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -103,7 +103,17 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          <a
+            href={personalInfo.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-primary/40 px-3.5 py-1.5 font-mono text-xs text-primary transition-colors hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+
           <ThemeToggle />
 
           {/* Mobile toggle */}
@@ -128,12 +138,12 @@ export function Navbar() {
         inert={!mobileOpen}
         className={`fixed inset-0 bg-background/95 backdrop-blur-xl md:hidden transition-all duration-500 ${
           mobileOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+            ? "visible opacity-100 pointer-events-auto"
+            : "invisible opacity-0 pointer-events-none"
         }`}
         style={{ top: "64px" }}
       >
-        <ul className="flex flex-col items-center justify-center gap-8 pt-20">
+        <ul className="flex flex-col items-center justify-center gap-7 pt-16">
           {navLinks.map((link, i) => (
             <li
               key={link.href}
@@ -160,6 +170,29 @@ export function Navbar() {
               </a>
             </li>
           ))}
+          <li
+            className={`pt-2 transition-all duration-500 ${
+              mobileOpen
+                ? "translate-y-0 opacity-100"
+                : "translate-y-4 opacity-0"
+            }`}
+            style={{
+              transitionDelay: mobileOpen ? `${navLinks.length * 80}ms` : "0ms",
+            }}
+          >
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                setMobileOpen(false);
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-2.5 font-mono text-sm text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>Resume</span>
+            </a>
+          </li>
         </ul>
       </div>
     </header>
